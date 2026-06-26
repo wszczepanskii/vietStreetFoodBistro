@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Outfit", system-ui, sans-serif;
+
+  --color-lacquer: #1a1410;
+  --color-lacquer-light: #2d2419;
+  --color-jade: #1b4d3e;
+  --color-jade-light: #2a6b55;
+  --color-herb: #3d7a4a;
+  --color-chili: #c4452d;
+  --color-chili-dark: #9e3524;
+  --color-gold: #c9a227;
+  --color-gold-light: #e8c84a;
+  --color-broth: #f5ebe0;
+  --color-rice: #faf6f0;
+  --color-steam: #e8dfd4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-rice);
+  color: var(--color-lacquer);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-jade);
+  color: white;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle rice-paper texture overlay */
+.texture-rice {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231a1410' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Lantern glow animation */
+@keyframes lantern-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.lantern-glow {
+  animation: lantern-glow 4s ease-in-out infinite;
+}
+
+/* Steam rise */
+@keyframes steam-rise {
+  0% { opacity: 0; transform: translateY(0) scaleX(1); }
+  50% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-40px) scaleX(1.2); }
+}
+
+.steam-wisp {
+  animation: steam-rise 3s ease-out infinite;
+}
+
+.steam-wisp:nth-child(2) { animation-delay: 1s; }
+.steam-wisp:nth-child(3) { animation-delay: 2s; }
+
+/* Decorative diagonal slice */
+.diagonal-slice {
+  clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lantern-glow,
+  .steam-wisp {
+    animation: none;
+  }
+}
