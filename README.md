@@ -22,8 +22,8 @@ npm run dev
 # Local preview build
 npm run build
 
-# GitHub Pages build (sets base path to /vietStreetFood/)
-npm run build:pages
+# GitHub Pages build (base path matches repository name)
+GITHUB_PAGES=true GITHUB_REPOSITORY_NAME=vietStreetFoodBistro npm run build:pages
 ```
 
 ## Deployment
@@ -33,7 +33,7 @@ npm run build:pages
 3. Set source to **GitHub Actions**
 4. Push to `main` or `master` — the workflow in `.github/workflows/deploy.yml` handles the rest
 
-> **Note:** If your GitHub repository name differs from `vietStreetFood`, update the `base` path in `vite.config.js` to match.
+> **Note:** For local Pages builds, set `GITHUB_REPOSITORY_NAME` to your GitHub repo name (e.g. `vietStreetFoodBistro`). CI sets this automatically from `github.event.repository.name`.
 
 ## Restaurant Info
 
